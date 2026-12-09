@@ -4,5 +4,12 @@ resource "aws_wafregional_web_acl_association" "wafregional_web_acl_associations
   resource_arn = each.value.resource_arn
   web_acl_id   = each.value.web_acl_id
   region       = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
